@@ -108,6 +108,7 @@
     <string name="error_load_failed">加载失败</string>
     <string name="create_account_error">注册时出错</string>
     <string name="lyrics">歌词</string>
+    <string name="lrc_mode">LRC 模式</string>
     <string name="no_lyrics">未找到歌词。</string>
     <string name="loading_lyrics">正在加载歌词…</string>
     <string name="error_lyrics">加载歌词出错。</string>

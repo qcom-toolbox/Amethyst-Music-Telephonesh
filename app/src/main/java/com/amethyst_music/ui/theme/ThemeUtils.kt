@@ -50,11 +50,9 @@ object ThemeUtils {
             hsl[2] = (hsl[2] + 0.5f).coerceIn(0.6f, 0.85f)
         }
 
-        // If the base is very desaturated (grayscale), give it a slight purple/blue hue
+        // If the base is very desaturated (grayscale), return white on dark background or AmethystPrimary on light
         if (wasAchromatic) {
-            hsl[0] = 270f // Purple hue
-            hsl[1] = 0.6f
-            if (isLight) hsl[2] = 0.4f
+            return if (isLight) AmethystPrimary else Color.White
         }
 
         return Color(ColorUtils.HSLToColor(hsl))

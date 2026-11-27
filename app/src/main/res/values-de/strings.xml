@@ -108,6 +108,7 @@
     <string name="error_load_failed">Laden fehlgeschlagen</string>
     <string name="create_account_error">Fehler bei der Registrierung</string>
     <string name="lyrics">Songtext</string>
+    <string name="lrc_mode">LRC-Modus</string>
     <string name="no_lyrics">Songtext nicht gefunden.</string>
     <string name="loading_lyrics">Songtext wird geladen…</string>
     <string name="error_lyrics">Fehler beim Laden des Songtexts.</string>

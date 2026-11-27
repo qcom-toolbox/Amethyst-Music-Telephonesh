@@ -12,6 +12,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -99,6 +101,13 @@ fun LoginScreen(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 shape = authFieldShape,
+                trailingIcon = if (username.isNotEmpty()) {
+                    {
+                        IconButton(onClick = { username = "" }) {
+                            Icon(Icons.Default.Clear, contentDescription = null, tint = AmethystTextMuted)
+                        }
+                    }
+                } else null,
                 colors = authFieldColors(),
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -111,6 +120,13 @@ fun LoginScreen(
                 shape = authFieldShape,
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                trailingIcon = if (password.isNotEmpty()) {
+                    {
+                        IconButton(onClick = { password = "" }) {
+                            Icon(Icons.Default.Clear, contentDescription = null, tint = AmethystTextMuted)
+                        }
+                    }
+                } else null,
                 colors = authFieldColors(),
             )
 

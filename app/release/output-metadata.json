@@ -4,15 +4,15 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.qualcomm_toolbox.amethyst",
+  "applicationId": "com.amethyst_music",
   "variantName": "release",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 1,
-      "versionName": "1.0",
+      "versionCode": 12,
+      "versionName": "1.1",
       "outputFile": "app-release.apk"
     }
   ],

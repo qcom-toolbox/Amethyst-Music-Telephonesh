@@ -108,6 +108,7 @@
     <string name="error_load_failed">Error al cargar</string>
     <string name="create_account_error">Error durante el registro</string>
     <string name="lyrics">Letras</string>
+    <string name="lrc_mode">Modo LRC</string>
     <string name="no_lyrics">Letras no encontradas.</string>
     <string name="loading_lyrics">Cargando letras…</string>
     <string name="error_lyrics">Error al cargar las letras.</string>

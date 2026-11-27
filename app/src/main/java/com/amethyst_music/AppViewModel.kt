@@ -512,6 +512,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val _dynamicAlbumColor = MutableStateFlow<Long?>(null)
     val dynamicAlbumColor: StateFlow<Long?> = _dynamicAlbumColor.asStateFlow()
 
+    private val _dynamicAccentColor = MutableStateFlow<Long?>(null)
+    val dynamicAccentColor: StateFlow<Long?> = _dynamicAccentColor.asStateFlow()
+
     private val _isAdmin = MutableStateFlow(prefs.isAdmin)
     val isAdmin: StateFlow<Boolean> = _isAdmin.asStateFlow()
 
@@ -771,12 +774,16 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             musicPlayer.currentTrack.collectLatest { track ->
                 val coverUrl = track?.let { coverUrlForTrack(it) }
-                _dynamicAlbumColor.value = if (coverUrl != null) {
+                if (coverUrl != null) {
                     withContext(Dispatchers.IO) {
-                        AlbumArtColorExtractor.extractBackgroundColor(getApplication<Application>(), okHttpClient(), coverUrl)
+                        val bg = AlbumArtColorExtractor.extractBackgroundColor(getApplication<Application>(), okHttpClient(), coverUrl)
+                        val accent = AlbumArtColorExtractor.extractAccentColor(getApplication<Application>(), okHttpClient(), coverUrl)
+                        _dynamicAlbumColor.value = bg
+                        _dynamicAccentColor.value = accent
                     }
                 } else {
-                    null
+                    _dynamicAlbumColor.value = null
+                    _dynamicAccentColor.value = null
                 }
             }
         }

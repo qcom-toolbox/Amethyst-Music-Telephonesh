@@ -108,6 +108,7 @@
     <string name="error_load_failed">Ачаалах алдаа</string>
     <string name="create_account_error">Бүртгүүлэхэд алдаа гарлао</string>
     <string name="lyrics">Дууны үг</string>
+    <string name="lrc_mode">LRC горим</string>
     <string name="no_lyrics">Дууны үг олдсонгүй.</string>
     <string name="loading_lyrics">Дууны үг ачаалж байна…</string>
     <string name="error_lyrics">Дууны үг ачаалахад алдаа гарлаа.</string>

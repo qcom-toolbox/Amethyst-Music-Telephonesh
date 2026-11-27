@@ -108,6 +108,7 @@
     <string name="error_load_failed">Errur da chargiar</string>
     <string name="create_account_error">Errur durant l\'annunzia</string>
     <string name="lyrics">Text da la chanzun</string>
+    <string name="lrc_mode">Modus LRC</string>
     <string name="no_lyrics">Text da la chanzun betg chattà.</string>
     <string name="loading_lyrics">Chargiar il text da la chanzun…</string>
     <string name="error_lyrics">Errur cun chargiar il text da la chanzun.</string>

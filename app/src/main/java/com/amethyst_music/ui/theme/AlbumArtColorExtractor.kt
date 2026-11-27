@@ -99,6 +99,84 @@ object AlbumArtColorExtractor {
         }
     }
 
+    /**
+     * Downloads [coverUrl] and extracts a bright, vibrant accent color matching the artwork.
+     * Returns null on any failure. Call from a background dispatcher.
+     */
+    suspend fun extractAccentColor(
+        context: Context,
+        okHttpClient: OkHttpClient?,
+        coverUrl: String,
+    ): Long? {
+        return try {
+            val loader = ImageLoader.Builder(context)
+                .okHttpClient(okHttpClient ?: OkHttpClient())
+                .build()
+            val request = ImageRequest.Builder(context)
+                .data(coverUrl)
+                .allowHardware(false)
+                .build()
+            val result = loader.execute(request) as? SuccessResult ?: return null
+            val bitmap = result.drawable.toBitmap()
+            val sample = Bitmap.createScaledBitmap(bitmap, SAMPLE_SIZE, SAMPLE_SIZE, true)
+
+            val width = sample.width
+            val height = sample.height
+            val pixels = IntArray(width * height)
+            sample.getPixels(pixels, 0, width, 0, 0, width, height)
+
+            val buckets = HashMap<Long, Bucket>()
+            val hsl = FloatArray(3)
+            for (pixel in pixels) {
+                val a = (pixel ushr 24) and 0xFF
+                if (a < 200) continue
+                val r = (pixel shr 16) and 0xFF
+                val g = (pixel shr 8) and 0xFF
+                val b = pixel and 0xFF
+                ColorUtils.RGBToHSL(r, g, b, hsl)
+                if (hsl[2] < 0.05f || hsl[2] > 0.95f) continue
+                val key = bucketKey(r, g, b)
+                val bucket = buckets.getOrPut(key) { Bucket() }
+                bucket.count++
+                bucket.rSum += r
+                bucket.gSum += g
+                bucket.bSum += b
+            }
+            if (buckets.isEmpty()) return 0xFFFFFFFFL
+
+            val allClusters = buckets.values.map { bucket ->
+                val rgb = Color.rgb(
+                    (bucket.rSum / bucket.count).toInt(),
+                    (bucket.gSum / bucket.count).toInt(),
+                    (bucket.bSum / bucket.count).toInt(),
+                )
+                ColorUtils.colorToHSL(rgb, hsl)
+                Cluster(rgb, bucket.count, hsl[1], hsl[2])
+            }
+            val totalPixels = allClusters.sumOf { it.count }
+
+            // Find the most vibrant / colorful cluster in the image
+            val colorfulCluster = allClusters
+                .filter { (it.count.toFloat() / totalPixels) >= 0.008f && it.saturation >= 0.12f }
+                .maxByOrNull { it.saturation * 3f + (it.count.toFloat() / totalPixels) * 2f }
+
+            val rawRgb = colorfulCluster?.rgb ?: allClusters.maxByOrNull { it.count }?.rgb ?: return 0xFFFFFFFFL
+
+            ColorUtils.colorToHSL(rawRgb, hsl)
+            if (hsl[1] < 0.08f) {
+                return 0xFFFFFFFFL
+            }
+
+            // High vibrancy, bright contrast on dark blurred cover art background
+            hsl[1] = (hsl[1] + 0.3f).coerceIn(0.65f, 1.0f)
+            hsl[2] = 0.78f
+            val vibrantAccent = ColorUtils.HSLToColor(hsl)
+            vibrantAccent.toLong() and 0xFFFFFFFFL
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     private fun extractPalette(bitmap: Bitmap): ExtractedPalette? {
         val width = bitmap.width
         val height = bitmap.height

@@ -108,6 +108,7 @@
     <string name="error_load_failed">Caricamento non riuscito</string>
     <string name="create_account_error">Errore durante la registrazione</string>
     <string name="lyrics">Testo</string>
+    <string name="lrc_mode">Modalità LRC</string>
     <string name="no_lyrics">Testo non trovato.</string>
     <string name="loading_lyrics">Caricamento testo…</string>
     <string name="error_lyrics">Errore nel caricamento del testo.</string>

@@ -108,6 +108,7 @@
     <string name="error_load_failed">Ошибка загрузки</string>
     <string name="create_account_error">Ошибка при регистрации</string>
     <string name="lyrics">Текст песни</string>
+    <string name="lrc_mode">Режим LRC</string>
     <string name="no_lyrics">Текст песни не найден. </string>
     <string name="loading_lyrics">Загрузка текста песни…</string>
     <string name="error_lyrics">Ошибка при загрузке текста песни.</string>

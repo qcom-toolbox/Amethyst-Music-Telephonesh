@@ -108,6 +108,7 @@
     <string name="error_load_failed">लोड करने में विफल</string>
     <string name="create_account_error">पंजीकरण के दौरान त्रुटि</string>
     <string name="lyrics">बोल</string>
+    <string name="lrc_mode">LRC मोड</string>
     <string name="no_lyrics">बोल नहीं मिले।</string>
     <string name="loading_lyrics">बोल लोड हो रहे हैं…</string>
     <string name="error_lyrics">बोल लोड करने में त्रुटि।</string>

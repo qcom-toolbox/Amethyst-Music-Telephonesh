@@ -72,6 +72,7 @@ class MainActivity : AppCompatActivity() {
             val dynamicThemeEnabled by vm.dynamicThemeEnabled.collectAsState()
             val dynamicThemeFullPlayerOnly by vm.dynamicThemeFullPlayerOnly.collectAsState()
             val dynamicAlbumColor by vm.dynamicAlbumColor.collectAsState()
+            val dynamicAccentColor by vm.dynamicAccentColor.collectAsState()
             val dynamicFallbackColor by vm.dynamicFallbackColor.collectAsState()
             val dynamicFallbackHarmony by vm.dynamicFallbackHarmony.collectAsState()
 
@@ -732,6 +733,7 @@ class MainActivity : AppCompatActivity() {
                                         },
                                         useDynamicBackground = dynamicThemeEnabled || dynamicThemeFullPlayerOnly,
                                         albumArtColor = dynamicAlbumColor?.let { ComposeColor(it) },
+                                        albumArtAccentColor = dynamicAccentColor?.let { ComposeColor(it) },
                                     )
                                 }
                             }
